@@ -1,0 +1,6 @@
+{
+  "name": "Personal Knowledge Hub",
+  "description": "Personal Knowledge Hub combining a full-featured Notes Manager with an AI Knowledge Agent powered by Gemini File Search and SQLite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

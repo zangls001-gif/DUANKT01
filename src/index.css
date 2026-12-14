@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --font-sans: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --ui-hover-color: #52525b;
+    --ui-active-color: #18181b;
+    --app-primary: #18181b;
+    --app-primary-text: #ffffff;
+    --app-button: #18181b;
+    --app-button-text: #ffffff;
+    --app-sidebar: #f4f4f5;
+    --app-sidebar-text: #18181b;
+    --app-bg: #ffffff;
+    --app-bg-text: #18181b;
+    --app-active: #e4e4e7;
+    --app-active-text: #18181b;
+  }
+
+  .app-bg {
+    background-color: var(--app-bg);
+    color: var(--app-bg-text);
+  }
+
+  .app-sidebar {
+    background-color: var(--app-sidebar);
+    color: var(--app-sidebar-text);
+  }
+
+  .app-active-item {
+    background-color: var(--app-active) !important;
+    color: var(--app-active-text) !important;
+  }
+
+  .app-primary-btn {
+    background-color: var(--app-button);
+    color: var(--app-button-text);
+  }
+
+  .app-primary-accent {
+    color: var(--app-primary);
+  }
+
+  /* Custom subtle scrollbar for modern workspace feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 108, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 113, 108, 0.45);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: auto;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Crisp & bold typography mode (default) matching sharp Vietnamese display legibility */
+:root[data-font-crisp="bold"] body {
+  font-weight: 500;
+}
+
+:root[data-font-crisp="bold"] h1,
+:root[data-font-crisp="bold"] h2,
+:root[data-font-crisp="bold"] h3,
+:root[data-font-crisp="bold"] .font-display {
+  font-weight: 700;
+}
+
+:root[data-font-crisp="bold"] button,
+:root[data-font-crisp="bold"] [role="button"],
+:root[data-font-crisp="bold"] a[class*="rounded-"],
+:root[data-font-crisp="bold"] label,
+:root[data-font-crisp="bold"] select,
+:root[data-font-crisp="bold"] .font-medium {
+  font-weight: 600;
+}
+
+:root[data-font-crisp="bold"] .font-semibold {
+  font-weight: 700;
+}
+
+:root[data-font-crisp="bold"] .font-bold {
+  font-weight: 800;
+}
+
+:root[data-font-crisp="bold"] .font-mono {
+  font-weight: 600;
+}
+
+:root[data-font-crisp="bold"] .rich-content strong,
+:root[data-font-crisp="bold"] .rich-content b,
+:root[data-font-crisp="bold"] .rich-editor-surface strong,
+:root[data-font-crisp="bold"] .rich-editor-surface b {
+  font-weight: 800;
+}
+
+/* Instant, zero-delay interactive highlight for buttons & unified rows (no inner outline, no click flash) */
+button,
+[role="button"],
+a[class*="rounded-"],
+.btn-fx-row {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[class*="rounded-"],
+.btn-fx-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+button[class*="rounded-"]:not(:disabled):not(.no-btn-fx),
+[role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx),
+a[class*="rounded-"]:not(.no-btn-fx),
+.btn-fx-row:not(.no-btn-fx) {
+  outline: none;
+  transition: none !important;
+}
+
+.btn-fx-row button[class*="rounded-"]:hover,
+.btn-fx-row button[class*="rounded-"]:active {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+:root[data-hover-style="both"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):hover,
+:root[data-hover-style="both"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):hover,
+:root[data-hover-style="both"] a[class*="rounded-"]:not(.no-btn-fx):hover,
+:root[data-hover-style="both"] .btn-fx-row:not(.no-btn-fx):hover {
+  outline: none;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ui-hover-color) 12%, transparent),
+    color-mix(in srgb, var(--ui-hover-color) 12%, transparent)
+  );
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-hover-color) 85%, transparent);
+}
+
+:root[data-hover-style="both"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):active,
+:root[data-hover-style="both"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):active,
+:root[data-hover-style="both"] a[class*="rounded-"]:not(.no-btn-fx):active,
+:root[data-hover-style="both"] .btn-fx-row:not(.no-btn-fx):active {
+  outline: none;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ui-active-color) 20%, transparent),
+    color-mix(in srgb, var(--ui-active-color) 20%, transparent)
+  );
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-hover-color) 85%, transparent);
+}
+
+:root[data-hover-style="border"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):hover,
+:root[data-hover-style="border"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):hover,
+:root[data-hover-style="border"] a[class*="rounded-"]:not(.no-btn-fx):hover,
+:root[data-hover-style="border"] .btn-fx-row:not(.no-btn-fx):hover {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-hover-color);
+}
+
+:root[data-hover-style="border"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):active,
+:root[data-hover-style="border"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):active,
+:root[data-hover-style="border"] a[class*="rounded-"]:not(.no-btn-fx):active,
+:root[data-hover-style="border"] .btn-fx-row:not(.no-btn-fx):active {
+  outline: none;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ui-active-color) 12%, transparent),
+    color-mix(in srgb, var(--ui-active-color) 12%, transparent)
+  );
+  box-shadow: 0 0 0 2px var(--ui-hover-color);
+}
+
+:root[data-hover-style="fill"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):hover,
+:root[data-hover-style="fill"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):hover,
+:root[data-hover-style="fill"] a[class*="rounded-"]:not(.no-btn-fx):hover,
+:root[data-hover-style="fill"] .btn-fx-row:not(.no-btn-fx):hover {
+  outline: none;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ui-hover-color) 18%, transparent),
+    color-mix(in srgb, var(--ui-hover-color) 18%, transparent)
+  );
+}
+
+:root[data-hover-style="fill"] button[class*="rounded-"]:not(:disabled):not(.no-btn-fx):active,
+:root[data-hover-style="fill"] [role="button"][class*="rounded-"]:not([aria-disabled="true"]):not(.no-btn-fx):active,
+:root[data-hover-style="fill"] a[class*="rounded-"]:not(.no-btn-fx):active,
+:root[data-hover-style="fill"] .btn-fx-row:not(.no-btn-fx):active {
+  outline: none;
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ui-active-color) 28%, transparent),
+    color-mix(in srgb, var(--ui-active-color) 28%, transparent)
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich text editor & markdown output typography */
+.rich-content h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.rich-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.rich-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.rich-content p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+
+.rich-content ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.rich-content ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.rich-content li {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+}
+
+.rich-content blockquote {
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 0.65rem 0.85rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+  background-color: rgba(148, 163, 184, 0.08);
+  border-radius: 0.5rem;
+}
+
+.rich-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+.dark .rich-content pre {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.rich-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+.rich-content pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.rich-content a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .rich-content a {
+  color: #60a5fa;
+}
+
+.rich-content hr {
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  margin: 1rem 0;
+}
+
+.rich-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.rich-content th,
+.rich-content td {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.rich-content th {
+  font-weight: 700;
+  background-color: rgba(148, 163, 184, 0.1);
+}
+
+.rich-editor-surface[data-empty="true"]::before {
+  content: attr(data-placeholder);
+  color: rgb(148 163 184);
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
